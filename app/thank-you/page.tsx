@@ -60,11 +60,11 @@ export default function ThankYouPage() {
                 WhatsApp / Call: +27 71 780 0323
               </a>
               <a
-                href="mailto:info@virtualrealityguyz.co.za"
+                href="mailto:bookings@virtualrealityguyz.co.za"
                 className="inline-flex items-center gap-2 font-semibold text-primary hover:underline"
               >
                 <Mail className="h-4 w-4" />
-                info@virtualrealityguyz.co.za
+                bookings@virtualrealityguyz.co.za
               </a>
             </div>
           </div>

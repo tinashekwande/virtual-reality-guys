@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button"
 import { CyberButton } from "@/components/ui/cyber-button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
+import { trackLead } from "@/lib/analytics"
 
 export type EnquiryMode = "demo" | "custom"
 
@@ -185,12 +186,7 @@ export default function SchoolVrEnquiryForm({ defaultMode = "demo" }: SchoolVrEn
         setPrefilledTopic("")
         setPrefilledSubject("")
         ;(e.target as HTMLFormElement).reset()
-        if (typeof window !== "undefined" && Array.isArray((window as any).dataLayer)) {
-          ;(window as any).dataLayer.push({
-            event: "form_submission_success",
-            form_type: mode === "demo" ? "school" : "custom_vr_development",
-          })
-        }
+        trackLead(mode === "demo" ? "school" : "custom_vr_development")
         router.push("/thank-you")
       } else {
         const d = await res.json().catch(() => ({}))

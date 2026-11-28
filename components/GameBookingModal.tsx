@@ -25,6 +25,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import type { Game } from "@/lib/gamesData"
+import { trackLead } from "@/lib/analytics"
 
 interface GameBookingModalProps {
   game: Game | null
@@ -107,13 +108,7 @@ export default function GameBookingModal({ game, isOpen, onClose }: GameBookingM
       }
 
       setStatus("success")
-      if (typeof window !== "undefined" && Array.isArray((window as any).dataLayer)) {
-        ;(window as any).dataLayer.push({
-          event: "form_submission_success",
-          form_type: "game_booking",
-          game_title: game.title,
-        })
-      }
+      trackLead("game_booking", { game_title: game.title })
       onClose()
       router.push("/thank-you")
     } catch (err: any) {
