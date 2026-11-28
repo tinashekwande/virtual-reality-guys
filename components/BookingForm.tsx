@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { SHOW_PRICES, PRICES, rand, FROM_PRICE, fromSuffix, PACKAGES_PRICE_TEXT, ADDONS_TEXT, TRANSPORT_TEXT, offerPrice } from "@/lib/pricing"
+import { trackLead } from "@/lib/analytics"
 
 function BookingFormInner() {
   const router = useRouter()
@@ -67,12 +68,7 @@ function BookingFormInner() {
     if (res.ok) {
       setStatus("success")
       ;(e.target as HTMLFormElement).reset()
-      if (typeof window !== "undefined" && Array.isArray((window as any).dataLayer)) {
-        ;(window as any).dataLayer.push({
-          event: "form_submission_success",
-          form_type: body.form_type,
-        })
-      }
+      trackLead(String(body.form_type))
       router.push("/thank-you")
     } else {
       const d = await res.json()

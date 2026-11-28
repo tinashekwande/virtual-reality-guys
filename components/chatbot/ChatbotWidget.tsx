@@ -28,6 +28,7 @@ import ChatInput from './ChatInput'
 import TypingIndicator from './TypingIndicator'
 import QuickReplies from './QuickReplies'
 import BookingFlow from './BookingFlow'
+import { trackLead } from "@/lib/analytics"
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const STORAGE_KEY = 'vrguyz-chat-session'
@@ -151,7 +152,7 @@ export default function ChatbotWidget() {
   // ── Submit booking to API ─────────────────────────────────────────────────
   const submitBooking = useCallback(async (data: BookingData) => {
     try {
-      await fetch('/api/forms/submit', {
+      const res = await fetch('/api/forms/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -164,6 +165,7 @@ export default function ChatbotWidget() {
           form_type: 'chatbot_booking',
         }),
       })
+      if (res.ok) trackLead('chatbot_booking')
     } catch (err) {
       console.error('[chatbot] Failed to submit booking:', err)
     }

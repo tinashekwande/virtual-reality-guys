@@ -6,6 +6,7 @@ import MobileActionBar from '@/components/MobileActionBar'
 import AtmosphericBackground from '@/components/motion/AtmosphericBackground'
 import PageTransition from '@/components/motion/PageTransition'
 import './globals.css'
+import { GTM_ID, GOOGLE_ADS_ID } from '@/lib/analytics'
 
 const orbitron = Orbitron({
   subsets: ["latin"],
@@ -147,18 +148,34 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth bg-background" suppressHydrationWarning>
       <head>
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TH738M36" />
+        {/* Google Tag Manager (standard snippet: the gtm.start push is required for page-view triggers to fire) */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  ${GOOGLE_ADS_ID ? `gtag('config', '${GOOGLE_ADS_ID}');` : ''}
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+  var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+  j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','${GTM_ID}');
 `,
           }}
         />
+        {GOOGLE_ADS_ID && (
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`} />
+        )}
       </head>
       <body className={`${manrope.className} ${manrope.variable} ${orbitron.variable} antialiased relative overflow-x-hidden`}>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
