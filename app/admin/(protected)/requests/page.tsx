@@ -393,6 +393,11 @@ export default function RequestsAdminPage() {
                       </td>
                       <td className="px-5 py-4 text-muted-foreground hidden lg:table-cell">
                         <div>{new Date(r.created_at).toLocaleDateString()}</div>
+                        {r.lead_source && (
+                          <div className={`text-[10px] mt-0.5 font-semibold ${r.lead_source === "Google Ads" ? "text-emerald-400" : "text-muted-foreground"}`}>
+                            {r.lead_source}
+                          </div>
+                        )}
                         {extractTimeFromText(r.message) && (
                           <div className="text-[10px] text-cyan-400 font-mono flex items-center gap-1 mt-0.5 font-semibold">
                             <Clock className="w-2.5 h-2.5 flex-shrink-0" />
@@ -528,9 +533,21 @@ export default function RequestsAdminPage() {
                       <span>{extractTimeFromText(selected.message) || "Flexible / Not specified"}</span>
                     </p>
                   </div>
-                  <div className="col-span-2">
+                  <div>
                     <p className="text-muted-foreground text-[10px] font-semibold uppercase">Form Category</p>
                     <p className="font-semibold text-foreground mt-0.5 capitalize">{selected.form_type}</p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground text-[10px] font-semibold uppercase">Lead Source</p>
+                    <p
+                      className={`font-semibold mt-0.5 ${selected.lead_source === "Google Ads" ? "text-emerald-400" : "text-foreground"}`}
+                      title={selected.attribution ? Object.entries(selected.attribution).map(([k, v]) => `${k}: ${v}`).join("\n") : undefined}
+                    >
+                      {selected.lead_source || "Not tracked"}
+                    </p>
+                    {selected.attribution?.landing_page && (
+                      <p className="text-[10px] text-muted-foreground font-mono mt-0.5 break-all">Landed on {selected.attribution.landing_page}</p>
+                    )}
                   </div>
                 </div>
 

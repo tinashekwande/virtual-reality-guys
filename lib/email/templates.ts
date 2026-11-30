@@ -9,6 +9,8 @@ export interface NewLeadNotificationParams {
   bookedGame?: string | null
   message: string
   source: 'Website Form' | 'AI Chatbot' | 'Game Page Booking'
+  /** Where the visitor came from: Google Ads, Google (organic), Direct ... */
+  leadSource?: string
   requestId?: string | null
 }
 
@@ -91,6 +93,7 @@ export function generateLeadEmailHtml(params: NewLeadNotificationParams): string
                     <p style="margin: 0; font-size: 13px; color: #94a3b8;">
                       Virtual Reality Guys — Cape Town Mobile VR
                     </p>
+                    ${params.leadSource ? `<p style="margin: 6px 0 0 0; font-size: 12px; font-weight: 700; color: ${params.leadSource === 'Google Ads' ? '#34d399' : '#cbd5e1'};">Found us via: ${params.leadSource.replace(/[<>&]/g, '')}</p>` : ''}
                   </td>
                 </tr>
               </table>
@@ -218,7 +221,7 @@ export function generateLeadEmailText(params: NewLeadNotificationParams): string
 ===================================================
 🎮 NEW BOOKING ENQUIRY - VIRTUAL REALITY GUYS
 ===================================================
-Source: ${source}
+Source: ${source}${params.leadSource ? ` (found us via: ${params.leadSource})` : ''}
 Client Name: ${name}
 Event Type: ${friendlyFormType}
 ${bookedGame ? `🎮 Booked VR Game: ${bookedGame}\n` : ''}${eventDate ? `Requested Date: ${eventDate}\n` : ''}${eventTime ? `Requested Time: ${eventTime}\n` : ''}${suburb ? `Location / Suburb: ${suburb}\n` : ''}Email: ${email}

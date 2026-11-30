@@ -43,6 +43,8 @@ export interface FormRequest {
   booked_game?: string
   event_date?: string
   event_time?: string
+  lead_source?: string | null
+  attribution?: Record<string, string> | null
 }
 
 export interface DashboardStats {

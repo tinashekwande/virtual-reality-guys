@@ -18,6 +18,7 @@ import { CyberButton } from "@/components/ui/cyber-button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { trackLead } from "@/lib/analytics"
+import { getAttribution } from "@/lib/attribution"
 
 export type EnquiryMode = "demo" | "custom"
 
@@ -177,6 +178,7 @@ export default function SchoolVrEnquiryForm({ defaultMode = "demo" }: SchoolVrEn
           event_time: eventTime,
           form_type: mode === "demo" ? "school" : "custom_vr_development",
           message: compiledMessage,
+          attribution: getAttribution(),
         }),
       })
 
