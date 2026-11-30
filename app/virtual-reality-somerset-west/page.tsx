@@ -113,7 +113,7 @@ export default function VirtualRealitySomersetWestPage() {
         "name": "What is included in the mobile VR package?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "All packages include delivery, full hardware setup (VR headsets, spectator screens, sanitation masks), professional friendly supervisors to teach players and manage safety, and access to our game library of over 100+ titles."
+          "text": "All packages include delivery, full hardware setup (VR headsets, spectator screens, sanitation masks), professional friendly supervisors to teach players and manage safety, and access to our game library of 60+ titles."
         }
       }
     ]
@@ -194,7 +194,7 @@ export default function VirtualRealitySomersetWestPage() {
               <Shield className="h-10 w-10 text-primary mb-4" />
               <h3 className="text-xl font-bold mb-2">Same Premium Service</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                Standard package rates, expert coordination, trained supervisors, and over 100+ titles with zero local travel surcharges.
+                Standard package rates, expert coordination, trained supervisors, and 60+ titles with zero local travel surcharges.
               </p>
             </div>
 
@@ -278,7 +278,7 @@ export default function VirtualRealitySomersetWestPage() {
             <div className="bg-secondary/30 p-6 rounded-xl border border-border">
               <h3 className="font-bold text-lg text-foreground">What is included in the mobile VR package?</h3>
               <p className="text-muted-foreground text-sm mt-2">
-                All packages include delivery, full hardware setup (VR headsets, spectator screens, sanitation masks), professional friendly supervisors to teach players and manage safety, and access to our game library of over 100+ titles.
+                All packages include delivery, full hardware setup (VR headsets, spectator screens, sanitation masks), professional friendly supervisors to teach players and manage safety, and access to our game library of 60+ titles.
               </p>
             </div>
 

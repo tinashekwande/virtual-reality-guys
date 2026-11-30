@@ -316,7 +316,7 @@ export default function TeamBuildingPage() {
             </div>
           </div>
 
-          <BookingForm />
+          <BookingForm defaultType="corporate" />
         </div>
       </section>
 

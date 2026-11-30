@@ -16,7 +16,7 @@ export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: 'Mobile VR Hire Cape Town | Rent VR Equipment for Events',
-  description: `Hire premium mobile VR setups in Cape Town${SHOW_PRICES ? ` from ${FROM_PRICE}` : ''}. Includes headsets, spectator screens, trained supervisors, 100+ games, setup & cleanup. ${SHOW_PRICES ? 'Book today!' : 'Get a free quote today!'}`,
+  description: `Hire premium mobile VR setups in Cape Town${SHOW_PRICES ? ` from ${FROM_PRICE}` : ''}. Includes headsets, spectator screens, trained supervisors, 60+ games, setup & cleanup. ${SHOW_PRICES ? 'Book today!' : 'Get a free quote today!'}`,
   alternates: {
     canonical: '/mobile-vr-hire',
   },
@@ -185,7 +185,7 @@ export default function MobileVRHirePage() {
             Mobile VR <span className="text-primary">Hire</span>
           </h1>
           <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto">
-            Hire a complete virtual reality setup for your next event — headsets, spectator screens, trained supervisors, and 100+ games delivered directly to your venue in Cape Town.{SHOW_PRICES ? ` From just ${FROM_PRICE}.` : " Free, no-obligation quotes."}
+            Hire a complete virtual reality setup for your next event — headsets, spectator screens, trained supervisors, and 60+ games delivered directly to your venue in Cape Town.{SHOW_PRICES ? ` From just ${FROM_PRICE}.` : " Free, no-obligation quotes."}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <CyberButton href="#booking" size="lg" variant="primary">
@@ -199,7 +199,7 @@ export default function MobileVRHirePage() {
             <span className="flex items-center gap-1.5"><Check className="h-4 w-4 text-primary" /> Free Local Delivery</span>
             <span className="flex items-center gap-1.5"><Check className="h-4 w-4 text-primary" /> Full Setup & Cleanup</span>
             <span className="flex items-center gap-1.5"><Check className="h-4 w-4 text-primary" /> Trained Supervisors</span>
-            <span className="flex items-center gap-1.5"><Check className="h-4 w-4 text-primary" /> 100+ Games</span>
+            <span className="flex items-center gap-1.5"><Check className="h-4 w-4 text-primary" /> 60+ Games</span>
           </div>
         </div>
       </section>
@@ -250,7 +250,7 @@ export default function MobileVRHirePage() {
 
             <div className="bg-secondary/40 border border-border/50 p-6 rounded-2xl group">
               <Gamepad2 className="h-8 w-8 text-primary mb-3" />
-              <h3 className="text-lg font-bold mb-2">100+ Game Library</h3>
+              <h3 className="text-lg font-bold mb-2">60+ Game Library</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
                 A curated selection of games across action, rhythm, sports, racing, horror, and educational experiences — tailored to your audience and event type.
               </p>
@@ -348,7 +348,7 @@ export default function MobileVRHirePage() {
                   <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> 4 VR headsets</li>
                   <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> Professional setup & supervision</li>
                   <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> Spectator display</li>
-                  <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> 30+ game selection</li>
+                  <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> 20-game selection</li>
                   <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> Setup & cleanup</li>
                 </ul>
               </div>
@@ -377,7 +377,7 @@ export default function MobileVRHirePage() {
                   <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> 5 VR headsets</li>
                   <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> Professional setup & supervision</li>
                   <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> Spectator displays</li>
-                  <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> 60+ game selection</li>
+                  <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> 40-game selection</li>
                   <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> Multiplayer tournaments</li>
                   <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> Setup & cleanup</li>
                 </ul>
@@ -404,7 +404,7 @@ export default function MobileVRHirePage() {
                   <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> 6 VR headsets</li>
                   <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> Professional setup & supervision</li>
                   <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> Spectator displays</li>
-                  <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> 100+ game selection</li>
+                  <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> 60-game selection</li>
                   <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> Custom tournament brackets</li>
                   <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> Photo & video package</li>
                   <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" /> Setup & cleanup</li>

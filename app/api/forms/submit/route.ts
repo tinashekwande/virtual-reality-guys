@@ -61,10 +61,13 @@ function sanitizeAttribution(raw: unknown): Record<string, string> | null {
 // Public endpoint — receives form submissions from the website
 export async function POST(request: Request) {
   const body = await request.json()
-  const { name, email, phone, suburb, event_date, event_time, form_type = 'contact', game_title, game_id, package: pkg, guests } = body
+  const { name, phone, suburb, event_date, event_time, form_type = 'contact', game_title, game_id, package: pkg, guests } = body
+  // Email is optional on the website form (many parents prefer WhatsApp).
+  // form_requests.email is NOT NULL, so a missing email is stored as ''.
+  const email: string = typeof body.email === 'string' ? body.email.trim() : ''
 
-  if (!name || !email) {
-    return NextResponse.json({ error: 'Name and email are required' }, { status: 400 })
+  if (!name || (!email && !phone)) {
+    return NextResponse.json({ error: 'Please give your name and a phone number or email' }, { status: 400 })
   }
 
   // The website form now treats the message as optional and collects package
@@ -77,7 +80,7 @@ export async function POST(request: Request) {
   const message = [detailLines.join('\n'), userMessage].filter(Boolean).join('\n\n') || '(No message — see event details)'
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-  if (!emailRegex.test(email)) {
+  if (email && !emailRegex.test(email)) {
     return NextResponse.json({ error: 'Invalid email address' }, { status: 400 })
   }
 
@@ -164,8 +167,8 @@ export async function POST(request: Request) {
       console.error('[forms/submit] Email notification error:', err)
     })
 
-    // 2. Instant acknowledgement to the client
-    await sendClientAcknowledgement({
+    // 2. Instant acknowledgement to the client (only when they gave an email)
+    if (email) await sendClientAcknowledgement({
       name,
       email,
       formType: form_type,
@@ -178,7 +181,7 @@ export async function POST(request: Request) {
 
     // 3. Schedule a follow-up so this enquiry can't be forgotten if not quoted
     if (leadId) {
-      await scheduleRequestFollowUp({ id: leadId, name, email, phone: phone || null }).catch((err) => {
+      await scheduleRequestFollowUp({ id: leadId, name, email: email || null, phone: phone || null }).catch((err) => {
         console.error('[forms/submit] Follow-up scheduling error:', err)
       })
     }

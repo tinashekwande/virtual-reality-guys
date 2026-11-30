@@ -12,7 +12,9 @@ import { SHOW_PRICES, PRICES, rand, FROM_PRICE, fromSuffix, PACKAGES_PRICE_TEXT,
 import { trackLead } from "@/lib/analytics"
 import { getAttribution } from "@/lib/attribution"
 
-function BookingFormInner() {
+type EventType = "birthday" | "school" | "corporate" | "festival" | "contact"
+
+function BookingFormInner({ defaultType = "birthday" }: { defaultType?: EventType }) {
   const router = useRouter()
   const searchParams = useSearchParams()
   const gameParam = searchParams?.get("game") || ""
@@ -24,7 +26,7 @@ function BookingFormInner() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle")
   const [errorMsg, setErrorMsg] = useState("")
   const [formType, setFormType] = useState(
-    validTypes.includes(typeParam) ? typeParam : gameParam || packageParam ? "birthday" : "contact"
+    validTypes.includes(typeParam) ? typeParam : gameParam || packageParam ? "birthday" : defaultType
   )
   const [pkg, setPkg] = useState(validPackages.includes(packageParam) ? packageParam : "")
 
@@ -116,8 +118,8 @@ function BookingFormInner() {
         </div>
         <div className="grid sm:grid-cols-2 gap-4">
           <div className="space-y-2">
-            <label htmlFor="email" className="text-sm font-medium">Email</label>
-            <Input id="email" name="email" type="email" autoComplete="email" placeholder="your@email.com" className="bg-background" required />
+            <label htmlFor="email" className="text-sm font-medium">Email <span className="text-muted-foreground font-normal">(optional)</span></label>
+            <Input id="email" name="email" type="email" autoComplete="email" placeholder="your@email.com" className="bg-background" />
           </div>
           <div className="space-y-2">
             <label htmlFor="suburb" className="text-sm font-medium">Suburb / Area</label>
@@ -148,6 +150,7 @@ function BookingFormInner() {
               type="date"
               min={new Date().toISOString().split("T")[0]}
               className="bg-background text-sm"
+              required={formType !== "contact"}
             />
           </div>
           <div className="space-y-2">
@@ -217,7 +220,7 @@ function BookingFormInner() {
   )
 }
 
-export default function BookingForm() {
+export default function BookingForm({ defaultType = "birthday" }: { defaultType?: EventType } = {}) {
   return (
     <Suspense fallback={
       <div className="bg-secondary rounded-2xl p-8 border border-border text-center space-y-3">
@@ -225,7 +228,7 @@ export default function BookingForm() {
         <p className="text-xs text-muted-foreground">Loading booking form...</p>
       </div>
     }>
-      <BookingFormInner />
+      <BookingFormInner defaultType={defaultType} />
     </Suspense>
   )
 }

@@ -61,7 +61,7 @@ export async function sendNewLeadNotification(params: NewLeadNotificationParams)
       const { data, error } = await resend.emails.send({
         from: fromEmail,
         to: recipients,
-        replyTo: params.email,
+        replyTo: params.email || undefined,
         subject,
         html,
         text,
@@ -76,7 +76,7 @@ export async function sendNewLeadNotification(params: NewLeadNotificationParams)
             const singleRes = await resend.emails.send({
               from: fromEmail,
               to: recipient,
-              replyTo: params.email,
+              replyTo: params.email || undefined,
               subject,
               html,
               text,
@@ -124,7 +124,7 @@ export async function sendNewLeadNotification(params: NewLeadNotificationParams)
       const info = await transporter.sendMail({
         from: `"Virtual Reality Guys Notifications" <${smtpUser}>`,
         to: recipients.join(', '),
-        replyTo: params.email,
+        replyTo: params.email || undefined,
         subject,
         html,
         text,
