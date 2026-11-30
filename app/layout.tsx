@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Orbitron, Manrope } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import ChatbotLoader from '@/components/chatbot/ChatbotLoader'
+import AttributionCapture from '@/components/AttributionCapture'
 import MobileActionBar from '@/components/MobileActionBar'
 import AtmosphericBackground from '@/components/motion/AtmosphericBackground'
 import PageTransition from '@/components/motion/PageTransition'
@@ -184,6 +185,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
+        <AttributionCapture />
         <AtmosphericBackground />
         <PageTransition>{children}</PageTransition>
         <MobileActionBar />

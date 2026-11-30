@@ -29,6 +29,7 @@ import TypingIndicator from './TypingIndicator'
 import QuickReplies from './QuickReplies'
 import BookingFlow from './BookingFlow'
 import { trackLead } from "@/lib/analytics"
+import { getAttribution } from "@/lib/attribution"
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const STORAGE_KEY = 'vrguyz-chat-session'
@@ -163,6 +164,7 @@ export default function ChatbotWidget() {
           event_date: data.eventDate,
           message: `[Chatbot Booking]\nEvent Type: ${data.eventType}\nDate: ${data.eventDate}\nLocation: ${data.location}\nAttendees: ${data.attendees}`,
           form_type: 'chatbot_booking',
+          attribution: getAttribution(),
         }),
       })
       if (res.ok) trackLead('chatbot_booking')

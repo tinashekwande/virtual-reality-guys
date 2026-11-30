@@ -26,6 +26,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import type { Game } from "@/lib/gamesData"
 import { trackLead } from "@/lib/analytics"
+import { getAttribution } from "@/lib/attribution"
 
 interface GameBookingModalProps {
   game: Game | null
@@ -92,7 +93,8 @@ export default function GameBookingModal({ game, isOpen, onClose }: GameBookingM
         form_type: "game_booking",
         game_id: game.id,
         game_title: game.title,
-        message: `[Event Type: ${eventType}] [Estimated Players: ${guestsCount}] ${notes ? `[Notes: ${notes}]` : ""}`.trim()
+        message: `[Event Type: ${eventType}] [Estimated Players: ${guestsCount}] ${notes ? `[Notes: ${notes}]` : ""}`.trim(),
+        attribution: getAttribution(),
       }
 
       const res = await fetch("/api/forms/submit", {

@@ -4,6 +4,7 @@ import { sendNewLeadNotification } from '@/lib/email/notifier'
 import { sendEmail, getConfiguredEmailProvider } from '@/lib/email/sender'
 import { buildAcknowledgementEmail } from '@/lib/email/client-templates'
 import { scheduleRequestFollowUp } from '@/lib/followups/scheduler'
+import { labelSource } from '@/lib/attribution'
 
 /**
  * Fire-and-forget: send the client an instant acknowledgement and record it
@@ -44,6 +45,18 @@ async function sendClientAcknowledgement(params: {
 }
 
 export const maxDuration = 30
+
+const ATTRIBUTION_KEYS = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'referrer', 'landing_page', 'captured_at'] as const
+
+function sanitizeAttribution(raw: unknown): Record<string, string> | null {
+  if (!raw || typeof raw !== 'object') return null
+  const out: Record<string, string> = {}
+  for (const k of ATTRIBUTION_KEYS) {
+    const v = (raw as Record<string, unknown>)[k]
+    if (typeof v === 'string' && v.trim()) out[k] = v.trim().slice(0, 300)
+  }
+  return Object.keys(out).length ? out : null
+}
 
 // Public endpoint — receives form submissions from the website
 export async function POST(request: Request) {
@@ -94,15 +107,24 @@ export async function POST(request: Request) {
     insertPayload.suburb = suburb
   }
 
+  // Lead source (Google Ads / organic / Facebook / direct ...) captured by the
+  // site in the visitor's browser. Only known keys are kept, values trimmed.
+  const attribution = sanitizeAttribution(body.attribution)
+  const leadSource = attribution ? labelSource(attribution) : 'Unknown'
+  insertPayload.lead_source = leadSource
+  if (attribution) insertPayload.attribution = attribution
+
   let { data, error } = await admin
     .from('form_requests')
     .insert(insertPayload)
     .select()
     .single()
 
-  // Graceful fallback if database schema does not have the 'suburb' column yet
-  if (error && (error.message?.includes('suburb') || error.code === '42703')) {
+  // Graceful fallback if the database does not have the newer columns yet
+  if (error && (error.message?.includes('suburb') || error.message?.includes('lead_source') || error.message?.includes('attribution') || error.code === '42703' || error.code === 'PGRST204')) {
     delete insertPayload.suburb
+    delete insertPayload.lead_source
+    delete insertPayload.attribution
     const retry = await admin
       .from('form_requests')
       .insert(insertPayload)
@@ -133,6 +155,7 @@ export async function POST(request: Request) {
       bookedGame: game_title || null,
       message,
       source: form_type === 'game_booking' ? 'Game Page Booking' : form_type === 'chatbot_booking' ? 'AI Chatbot' : 'Website Form',
+      leadSource,
       requestId: leadId,
     }).catch((err) => {
       console.error('[forms/submit] Email notification error:', err)

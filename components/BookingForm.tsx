@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { SHOW_PRICES, PRICES, rand, FROM_PRICE, fromSuffix, PACKAGES_PRICE_TEXT, ADDONS_TEXT, TRANSPORT_TEXT, offerPrice } from "@/lib/pricing"
 import { trackLead } from "@/lib/analytics"
+import { getAttribution } from "@/lib/attribution"
 
 function BookingFormInner() {
   const router = useRouter()
@@ -57,6 +58,7 @@ function BookingFormInner() {
       package: !isQuoteType && pkg ? pkg : undefined,
       form_type: gameParam ? "game_booking" : formType,
       game_title: gameParam || undefined,
+      attribution: getAttribution(),
     }
 
     const res = await fetch("/api/forms/submit", {
