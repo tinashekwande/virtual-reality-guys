@@ -16,7 +16,7 @@ export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: `Virtual Reality Cape Town | Mobile VR${fromSuffix()} — We Come To You`,
-  description: 'Cape Town\'s top-rated mobile VR entertainment. 100+ games, trained supervisors & spectator screens delivered to your venue. Parties, schools & corporate events. Book today!',
+  description: 'Cape Town\'s top-rated mobile VR entertainment. 60+ games, trained supervisors & spectator screens delivered to your venue. Parties, schools & corporate events. Book today!',
   alternates: {
     canonical: '/virtual-reality-cape-town',
   },

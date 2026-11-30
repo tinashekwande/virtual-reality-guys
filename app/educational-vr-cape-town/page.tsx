@@ -331,7 +331,7 @@ export default function EducationalVrCapeTownPage() {
             </div>
           </div>
 
-          <BookingForm />
+          <BookingForm defaultType="school" />
         </div>
       </section>
 

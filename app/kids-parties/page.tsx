@@ -179,7 +179,7 @@ export default function KidsPartiesPage() {
               <Award className="h-10 w-10 text-primary mb-4" />
               <h3 className="text-xl font-bold mb-2">Kid-Friendly Game Library</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                Over 30+ highly-curated, non-violent, age-appropriate VR titles including Beat Saber, Job Simulator, Fruit Ninja, and multiplayer sports games.
+                30+ highly-curated, non-violent, age-appropriate VR titles including Beat Saber, Job Simulator, Fruit Ninja, and multiplayer sports games.
               </p>
             </div>
 

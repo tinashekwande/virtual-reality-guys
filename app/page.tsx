@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: `Virtual Reality Guys | Mobile VR Gaming Cape Town${fromSuffix()}`,
-    description: 'Premium mobile VR gaming delivered to your venue in Cape Town. Parties, schools, corporate events & festivals. 100+ games, trained supervisors.',
+    description: 'Premium mobile VR gaming delivered to your venue in Cape Town. Parties, schools, corporate events & festivals. 60+ games, trained supervisors.',
     url: 'https://virtualrealityguyz.co.za',
     images: [{ url: '/images/hero-party-desktop.jpg', width: 1672, height: 941, alt: 'Kids playing VR at a birthday party in Cape Town' }],
   }
@@ -85,7 +85,7 @@ const PROOF_QUOTES = [
 
 const FACTS = [
   { value: "5.0★", label: "Google rating" },
-  { value: "100+", label: "VR games & experiences" },
+  { value: "60+", label: "VR games & experiences" },
   { value: "20", label: "Players per package, max" },
   { value: "24h", label: "Reply to every enquiry" },
 ];
@@ -178,7 +178,7 @@ export default async function Home() {
           "itemOffered": {
             "@type": "Service",
             "name": "Starter Package",
-            "description": "4 VR headsets, 2 hours of VR gaming, professional setup & supervision, 30+ game selection. Suitable for up to 8 players."
+            "description": "4 VR headsets, 2 hours of VR gaming, professional setup & supervision, 20-game selection. Suitable for up to 8 players."
           },
           ...offerPrice(PRICES.starter)
         },
@@ -187,7 +187,7 @@ export default async function Home() {
           "itemOffered": {
             "@type": "Service",
             "name": "Standard Package",
-            "description": "5 VR headsets, 3 hours of VR gaming, professional setup & supervision, 60+ game selection, multiplayer tournaments. Suitable for up to 12 players."
+            "description": "5 VR headsets, 3 hours of VR gaming, professional setup & supervision, 40-game selection, multiplayer tournaments. Suitable for up to 12 players."
           },
           ...offerPrice(PRICES.standard)
         },
@@ -196,7 +196,7 @@ export default async function Home() {
           "itemOffered": {
             "@type": "Service",
             "name": "Premium Package",
-            "description": "6 VR headsets, 4 hours of VR gaming, professional setup & supervision, 100+ game selection, custom tournament brackets, photo & video package. Suitable for up to 20 players."
+            "description": "6 VR headsets, 4 hours of VR gaming, professional setup & supervision, 60-game selection, custom tournament brackets, photo & video package. Suitable for up to 20 players."
           },
           ...offerPrice(PRICES.premium)
         }
@@ -315,7 +315,7 @@ export default async function Home() {
                 </h1>
                 <p className="text-lg sm:text-2xl text-white/80 max-w-3xl mx-auto text-balance">
                   Birthday parties, schools and team building across Cape Town. We bring the
-                  headsets, 100+ games and trained supervisors, then pack it all away.
+                  headsets, 60+ games and trained supervisors, then pack it all away.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
                   <Link
@@ -351,7 +351,7 @@ export default async function Home() {
                   href="/vr-games-catalogue"
                   className="inline-flex items-center gap-1 text-sm text-primary hover:underline"
                 >
-                  Browse the 100+ game catalogue <ArrowRight className="h-4 w-4" />
+                  Browse the 60+ game catalogue <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>
@@ -507,7 +507,7 @@ export default async function Home() {
                 "4 VR headsets",
                 "Suitable for up to 8 players",
                 "1 trained supervisor",
-                "30+ game selection",
+                "20-game selection",
               ]}
             />
             <PricingCard
@@ -522,7 +522,7 @@ export default async function Home() {
                 "5 VR headsets",
                 "Suitable for up to 12 players",
                 "2 trained supervisors",
-                "60+ game selection",
+                "40-game selection",
                 "Multiplayer tournaments",
               ]}
             />
@@ -537,7 +537,7 @@ export default async function Home() {
                 "6 VR headsets",
                 "Suitable for up to 20 players",
                 "2 trained supervisors",
-                "100+ game selection",
+                "60-game selection",
                 "Custom tournament brackets",
                 "Photo & video package",
                 "Priority booking",

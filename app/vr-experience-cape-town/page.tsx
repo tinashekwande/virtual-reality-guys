@@ -9,13 +9,13 @@ import BookingForm from "@/components/BookingForm"
 import { SHOW_PRICES, PRICES, rand, FROM_PRICE, fromSuffix, PACKAGES_PRICE_TEXT, ADDONS_TEXT, TRANSPORT_TEXT, offerPrice } from "@/lib/pricing"
 
 export const metadata: Metadata = {
-  title: 'VR Experiences Cape Town | 100+ Games Delivered To Your Venue',
+  title: 'VR Experiences Cape Town | 60+ Games Delivered To Your Venue',
   description: 'Book an immersive VR experience in Cape Town. Action, racing, horror, sports & educational VR — delivered with trained supervisors to any venue. All ages welcome!',
   alternates: {
     canonical: '/vr-experience-cape-town',
   },
   openGraph: {
-    title: 'VR Experiences Cape Town | 100+ Games Delivered To Your Venue',
+    title: 'VR Experiences Cape Town | 60+ Games Delivered To Your Venue',
     description: 'Discover immersive VR experiences in Cape Town. From action-packed gaming to educational adventures, we bring premium virtual reality directly to your venue.',
     url: 'https://virtualrealityguyz.co.za/vr-experience-cape-town',
     images: [{ url: '/images/vr-hero.jpg', alt: 'VR Experiences Cape Town' }],

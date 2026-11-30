@@ -107,7 +107,7 @@ export default function VrBirthdayPartiesPage() {
         "name": "Can we choose the games beforehand?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Absolutely. We have a broad library of over 100+ titles categorized by theme. When booking, you can specify preferences (e.g., rhythm games, action, sports, or strictly kid-friendly content), and our supervisors will load the appropriate game selections."
+          "text": "Absolutely. We have a broad library of 60+ titles categorized by theme. When booking, you can specify preferences (e.g., rhythm games, action, sports, or strictly kid-friendly content), and our supervisors will load the appropriate game selections."
         }
       }
     ]
@@ -279,7 +279,7 @@ export default function VrBirthdayPartiesPage() {
             <div className="bg-secondary/30 p-6 rounded-xl border border-border">
               <h3 className="font-bold text-lg text-foreground">Can we choose the games beforehand?</h3>
               <p className="text-muted-foreground text-sm mt-2">
-                Absolutely. We have a broad library of over 100+ titles categorized by theme. When booking, you can specify preferences (e.g., rhythm games, action, sports, or strictly kid-friendly content), and our supervisors will load the appropriate game selections.
+                Absolutely. We have a broad library of 60+ titles categorized by theme. When booking, you can specify preferences (e.g., rhythm games, action, sports, or strictly kid-friendly content), and our supervisors will load the appropriate game selections.
               </p>
             </div>
 

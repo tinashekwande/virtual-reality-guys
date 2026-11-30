@@ -9,9 +9,10 @@
 //   until 27 Sep 2026  Starter R999 / Standard R1,499 / Premium R1,999
 //   27 Sep – 6 Nov     Starter R899 / Standard R1,299 / Premium R1,499 (no transport fee shown)
 //   6 Nov – 14 Nov     Starter R999 / Standard R1,499 / Premium R1,999 + transport fees shown
-//   from 14 Nov        prices hidden (this switch), one-week test
+//   14 Nov – 30 Nov    prices hidden (this switch)
+//   from 30 Nov        Starter R999 / Standard R1,499 / Premium R1,999 shown again
 
-export const SHOW_PRICES = false
+export const SHOW_PRICES = true
 
 export const PRICES = {
   starter: 999,

@@ -317,7 +317,7 @@ export default function CorporateEventsPage() {
             </div>
           </div>
 
-          <BookingForm />
+          <BookingForm defaultType="corporate" />
         </div>
       </section>
 

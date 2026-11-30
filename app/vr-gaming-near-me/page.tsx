@@ -10,7 +10,7 @@ import { SHOW_PRICES, PRICES, rand, FROM_PRICE, fromSuffix, PACKAGES_PRICE_TEXT,
 
 export const metadata: Metadata = {
   title: `VR Gaming Cape Town | Mobile Setup${fromSuffix()} — No Arcade Needed`,
-  description: 'Skip the arcade. We deliver VR gaming setups with 100+ games, spectator screens & supervisors directly to your Cape Town venue. Parties, events & team building.',
+  description: 'Skip the arcade. We deliver VR gaming setups with 60+ games, spectator screens & supervisors directly to your Cape Town venue. Parties, events & team building.',
   alternates: {
     canonical: '/vr-gaming-near-me',
   },
@@ -234,7 +234,7 @@ export default function VrGamingNearMePage() {
                 Mobile VR Staging: The Best Gaming Setup Brought to Your Door
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                Why go through the hassle of booking transport, paying for expensive arcade tickets, and waiting in lines? Our mobile VR entertainment model brings the exact same top-tier hardware (Oculus/Meta Quest headsets), a library of over 100+ games, and live display monitors directly to you.
+                Why go through the hassle of booking transport, paying for expensive arcade tickets, and waiting in lines? Our mobile VR entertainment model brings the exact same top-tier hardware (Oculus/Meta Quest headsets), a library of over 60+ games, and live display monitors directly to you.
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 We design a complete virtual reality zone right at your venue, whether that is a school hall, a company boardroom, or your living room. We service all major suburbs, ensuring local, responsive support for any event scale.

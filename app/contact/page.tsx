@@ -219,7 +219,7 @@ export default function ContactPage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                  <span><strong>Great Variety:</strong> Access to a library of over 100+ highly rated VR games.</span>
+                  <span><strong>Great Variety:</strong> Access to a library of 60+ highly rated VR games.</span>
                 </li>
               </ul>
             </div>
@@ -246,7 +246,7 @@ export default function ContactPage() {
                 <p className="text-xs">Loading booking form...</p>
               </div>
             }>
-              <BookingForm />
+              <BookingForm defaultType="contact" />
             </Suspense>
           </div>
 
