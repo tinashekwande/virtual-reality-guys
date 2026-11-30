@@ -120,11 +120,14 @@ export async function POST(request: Request) {
     .select()
     .single()
 
-  // Graceful fallback if the database does not have the newer columns yet
-  if (error && (error.message?.includes('suburb') || error.message?.includes('lead_source') || error.message?.includes('attribution') || error.code === '42703' || error.code === 'PGRST204')) {
-    delete insertPayload.suburb
-    delete insertPayload.lead_source
-    delete insertPayload.attribution
+  // Graceful fallback if the database is missing one of the optional columns:
+  // drop only the column the error names and retry, so the enquiry is never lost.
+  const optionalColumns = ['suburb', 'lead_source', 'attribution']
+  for (let attempt = 0; attempt < optionalColumns.length && error; attempt++) {
+    const missing = optionalColumns.find((c) => c in insertPayload && error?.message?.includes(c))
+    if (!missing) break
+    console.warn(`[forms/submit] Column "${missing}" missing on form_requests — saving without it`)
+    delete insertPayload[missing]
     const retry = await admin
       .from('form_requests')
       .insert(insertPayload)
