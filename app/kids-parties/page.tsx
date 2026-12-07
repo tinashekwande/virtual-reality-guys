@@ -312,7 +312,7 @@ export default function KidsPartiesPage() {
               </p>
               <p className="flex items-center gap-2">
                 <Check className="h-5 w-5 text-primary" />
-                <span>{SHOW_PRICES ? `Affordable packages starting from just ${FROM_PRICE}` : "Affordable packages with free, no-obligation quotes"}</span>
+                <span>{SHOW_PRICES ? `Affordable party packages starting from just ${FROM_PRICE}` : "Affordable packages with free, no-obligation quotes"}</span>
               </p>
             </div>
           </div>

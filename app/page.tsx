@@ -51,7 +51,7 @@ import { SHOW_PRICES, PRICES, rand, FROM_PRICE, fromSuffix, PACKAGES_PRICE_TEXT,
 
 export const metadata: Metadata = {
   title: `VR Cape Town${fromSuffix()} | Mobile Gaming Delivered To Your Venue`,
-  description: `Cape Town's mobile VR entertainment specialists. We deliver headsets, spectator screens & trained supervisors to your party, school, or corporate event. ${SHOW_PRICES ? `Party packages from ${FROM_PRICE}. Book now!` : 'Get a free quote today!'}`,
+  description: `Cape Town's mobile VR entertainment specialists. We deliver headsets, spectator screens & trained supervisors to your party, school, or corporate event. ${SHOW_PRICES ? `Party packages from ${FROM_PRICE}. Corporate events quoted separately. Book now!` : 'Get a free quote today!'}`,
   alternates: {
     canonical: '/',
   },
@@ -483,14 +483,14 @@ export default async function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <p className="text-primary font-semibold tracking-wide uppercase mb-4">
-              {SHOW_PRICES ? "Pricing" : "Packages"}
+              {SHOW_PRICES ? "Party Pricing" : "Party Packages"}
             </p>
             <h2 className="text-4xl sm:text-5xl font-bold mb-6 text-balance">
-              Choose Your VR Package
+              Choose Your VR Party Package
             </h2>
             <p className="text-lg text-muted-foreground">
               {SHOW_PRICES
-                ? "Prices include setup, trained supervisors and pack-up. No hidden extras."
+                ? "Party package prices include setup, trained supervisors, pack-up and transport. Corporate events and schools are priced separately."
                 : "Every package includes setup, trained supervisors and pack-up. Tell us about your event for a free, no-obligation quote."}
             </p>
           </div>
@@ -562,8 +562,8 @@ export default async function Home() {
 
           <div className="text-center text-muted-foreground mt-8 space-y-3 max-w-2xl mx-auto">
             <p>
-              <strong className="text-foreground">School or corporate event?</strong>{" "}
-              These are quoted on attendees and hours.{" "}
+              <strong className="text-foreground">Corporate event, team building or school?</strong>{" "}
+              The prices above are for party packages only. Corporate and school events are priced separately, based on attendees and hours.{" "}
               <Link href="/?type=school#contact" className="text-primary hover:underline">
                 Request a school quote
               </Link>{" "}

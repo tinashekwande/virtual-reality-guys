@@ -680,7 +680,7 @@ export default function GamePageClient({ game, relatedGames, moreGames }: GamePa
           </div>
           <div className="min-w-0">
             <p className="text-xs font-bold text-white truncate">{game.title}</p>
-            <p className="text-[10px] text-primary truncate">{SHOW_PRICES ? `From ${FROM_PRICE} • Mobile Setup` : "Free quote • Mobile Setup"}</p>
+            <p className="text-[10px] text-primary truncate">{SHOW_PRICES ? `Parties from ${FROM_PRICE} • Mobile Setup` : "Free quote • Mobile Setup"}</p>
           </div>
         </div>
 

@@ -28,8 +28,8 @@ export const rand = (n: number) => `R${n.toLocaleString("en-US")}`
 
 export const FROM_PRICE = rand(PRICES.starter)
 
-/** " From R999" when prices are shown, otherwise "" — for titles and taglines. */
-export const fromSuffix = (sep = " ") => (SHOW_PRICES ? `${sep}From ${FROM_PRICE}` : "")
+/** " Parties From R999" when prices are shown, otherwise "" — for titles and taglines. */
+export const fromSuffix = (sep = " ") => (SHOW_PRICES ? `${sep}Parties From ${FROM_PRICE}` : "")
 
 export const FREE_TRANSPORT_AREAS =
   "Kraaifontein, Brackenfell, Durbanville, Bellville, Kuils River, Joostenberg Vlakte, Pinehurst and Buh-Rein Estate"

@@ -304,7 +304,7 @@ export default function BirthdayActivitiesPage() {
               </p>
               <p className="flex items-center gap-2">
                 <Check className="h-5 w-5 text-primary" />
-                <span>{SHOW_PRICES ? `Packages starting from just ${FROM_PRICE}` : "Free, no-obligation quotes"}</span>
+                <span>{SHOW_PRICES ? `Party packages starting from just ${FROM_PRICE}` : "Free, no-obligation quotes"}</span>
               </p>
             </div>
           </div>
