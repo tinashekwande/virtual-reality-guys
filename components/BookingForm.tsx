@@ -164,7 +164,7 @@ function BookingFormInner() {
         <div className="grid sm:grid-cols-2 gap-4">
           {!isQuoteType && (
             <div className="space-y-2">
-              <label htmlFor="package" className="text-sm font-medium">Package</label>
+              <label htmlFor="package" className="text-sm font-medium">Party Package</label>
               <Select value={pkg || "unsure"} onValueChange={(v) => setPkg(v === "unsure" ? "" : v)}>
                 <SelectTrigger id="package" className="bg-background" aria-label="Package">
                   <SelectValue />

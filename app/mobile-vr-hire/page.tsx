@@ -16,7 +16,7 @@ export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: 'Mobile VR Hire Cape Town | Rent VR Equipment for Events',
-  description: `Hire premium mobile VR setups in Cape Town${SHOW_PRICES ? ` from ${FROM_PRICE}` : ''}. Includes headsets, spectator screens, trained supervisors, 100+ games, setup & cleanup. ${SHOW_PRICES ? 'Book today!' : 'Get a free quote today!'}`,
+  description: `Hire premium mobile VR setups in Cape Town${SHOW_PRICES ? `, party packages from ${FROM_PRICE}` : ''}. Includes headsets, spectator screens, trained supervisors, 100+ games, setup & cleanup. ${SHOW_PRICES ? 'Book today!' : 'Get a free quote today!'}`,
   alternates: {
     canonical: '/mobile-vr-hire',
   },
@@ -185,7 +185,7 @@ export default function MobileVRHirePage() {
             Mobile VR <span className="text-primary">Hire</span>
           </h1>
           <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto">
-            Hire a complete virtual reality setup for your next event — headsets, spectator screens, trained supervisors, and 100+ games delivered directly to your venue in Cape Town.{SHOW_PRICES ? ` From just ${FROM_PRICE}.` : " Free, no-obligation quotes."}
+            Hire a complete virtual reality setup for your next event — headsets, spectator screens, trained supervisors, and 100+ games delivered directly to your venue in Cape Town.{SHOW_PRICES ? ` Party packages from just ${FROM_PRICE}.` : " Free, no-obligation quotes."}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <CyberButton href="#booking" size="lg" variant="primary">
@@ -322,10 +322,10 @@ export default function MobileVRHirePage() {
       <section id="packages" className="py-20 bg-background/50 border-t border-border/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="text-center space-y-4">
-            <h2 className="text-3xl sm:text-4xl font-bold">{SHOW_PRICES ? "VR Hire Packages & Pricing" : "VR Hire Packages"}</h2>
+            <h2 className="text-3xl sm:text-4xl font-bold">{SHOW_PRICES ? "VR Party Packages & Pricing" : "VR Party Packages"}</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               {SHOW_PRICES
-                ? `Transparent pricing with no hidden fees. Every package includes setup, supervision, and cleanup. Transport is included in the package price.`
+                ? `Transparent party pricing with no hidden fees. Every party package includes setup, supervision, cleanup and transport. Corporate events, team building and schools are priced separately.`
                 : "No hidden fees. Every package includes setup, supervision, and cleanup. Transport is free in our home zone. Tell us about your event for a free quote."}
             </p>
           </div>
@@ -417,7 +417,7 @@ export default function MobileVRHirePage() {
 
           </div>
           <p className="text-center text-sm text-muted-foreground">
-            Need a custom setup for a larger event? <Link href="#booking" className="text-primary hover:underline">Contact us</Link> for tailored packages with 8-10+ headsets for festivals, expos, and corporate conferences.
+            Need a custom setup for a larger event? <Link href="#booking" className="text-primary hover:underline">Contact us</Link> for tailored packages with 8-10+ headsets for festivals, expos, and corporate conferences. Corporate events are priced separately from the party packages above.
           </p>
           <p className="text-center text-xs text-muted-foreground/80 max-w-3xl mx-auto">
             {SHOW_PRICES ? `Add-ons: ${ADDONS_TEXT}. ` : "Add-ons: extra hours and extra headsets available. "}{TRANSPORT_TEXT}

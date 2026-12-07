@@ -174,7 +174,7 @@ export default function ContactPage() {
 
             {/* Pricing Packages Quick Grid */}
             <div className="bg-secondary/40 border border-border p-6 rounded-3xl space-y-4">
-              <h3 className="font-bold text-lg border-b border-border/40 pb-2">Quick Packages</h3>
+              <h3 className="font-bold text-lg border-b border-border/40 pb-2">Party Packages</h3>
               <div className="space-y-3 text-sm">
                 <div className="flex justify-between items-center">
                   <span className="font-semibold text-foreground">Starter Package</span>
@@ -195,7 +195,7 @@ export default function ContactPage() {
                 <p className="text-xs text-muted-foreground">4 hours of VR gaming, 6 VR headsets, up to 20 players</p>
               </div>
               <p className="text-xs text-muted-foreground/80 leading-relaxed border-t border-border/20 pt-4">
-                <strong>*Note:</strong> {TRANSPORT_TEXT} {SHOW_PRICES ? `Add-ons: ${ADDONS_TEXT}. ` : "Extra hours and headsets can be added. "}Schools and corporate events are quoted separately.
+                <strong>*Note:</strong> {TRANSPORT_TEXT} {SHOW_PRICES ? `Add-ons: ${ADDONS_TEXT}. ` : "Extra hours and headsets can be added. "}These prices are for party packages only. Corporate events, team building and schools are quoted separately.
               </p>
             </div>
 

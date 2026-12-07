@@ -119,7 +119,7 @@ export default function VrGamingNearMePage() {
         "name": "How much does VR gaming cost in Cape Town?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": SHOW_PRICES ? `Packages start from ${FROM_PRICE} for a Starter session with 4 headsets.` : PACKAGES_PRICE_TEXT
+          "text": SHOW_PRICES ? `Party packages start from ${FROM_PRICE} for a Starter session with 4 headsets. Corporate events are priced separately.` : PACKAGES_PRICE_TEXT
         }
       },
       {
@@ -336,7 +336,7 @@ export default function VrGamingNearMePage() {
             <div className="bg-secondary/30 p-6 rounded-xl border border-border">
               <h3 className="font-bold text-lg text-foreground">How much does VR gaming cost in Cape Town?</h3>
               <p className="text-muted-foreground text-sm mt-2">
-                {SHOW_PRICES ? `Packages start from ${FROM_PRICE} for a Starter session with 4 headsets.` : PACKAGES_PRICE_TEXT}
+                {SHOW_PRICES ? `Party packages start from ${FROM_PRICE} for a Starter session with 4 headsets. Corporate events are priced separately.` : PACKAGES_PRICE_TEXT}
               </p>
             </div>
 
