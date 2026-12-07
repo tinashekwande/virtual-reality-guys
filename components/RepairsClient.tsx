@@ -115,7 +115,7 @@ export default function RepairsClient() {
           <p className="text-lg text-muted-foreground">
             Every repair service we offer for VR headsets and controllers — Meta Quest 1, 2, 3, 3S and Pro,
             PlayStation VR2 and Valve Index. Tell us what&apos;s wrong and you&apos;ll approve the exact price before
-            any work starts.
+            any work starts. Please note that diagnosing a fault carries a diagnosis fee.
           </p>
           <div className="flex flex-wrap justify-center gap-4 mt-8">
             <a href="#repairs" className="px-6 py-3 rounded-xl font-bold bg-primary text-black hover:shadow-lg hover:shadow-primary/30 transition-all">
@@ -199,7 +199,7 @@ export default function RepairsClient() {
             <div className="text-center py-20 bg-card/20 border border-border/40 rounded-3xl">
               <Wrench className="h-14 w-14 mx-auto text-muted-foreground mb-4" />
               <h3 className="text-2xl font-bold mb-2">No repairs match</h3>
-              <p className="text-muted-foreground max-w-md mx-auto">Try a different search or device filter — or message us and we&apos;ll diagnose it.</p>
+              <p className="text-muted-foreground max-w-md mx-auto">Try a different search or device filter — or message us and we&apos;ll diagnose it (a diagnosis fee applies).</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -256,7 +256,7 @@ export default function RepairsClient() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               ["1", "Request a repair", "Message us on WhatsApp or email with your device and the fault."],
-              ["2", "Approve the price", "We confirm the repair and the exact cost — nothing starts until you say yes."],
+              ["2", "Diagnosis and price", "We diagnose the fault (a diagnosis fee applies), then confirm the repair and the exact cost. No repair starts until you say yes."],
               ["3", "Get back in the game", "We fix it and let you know as soon as it's ready."],
             ].map(([n, t, d]) => (
               <div key={n} className="bg-card/40 border border-border/60 rounded-2xl p-6">
@@ -297,7 +297,7 @@ export default function RepairsClient() {
           ))}
         </section>
         <p className="text-center text-[11px] text-muted-foreground mt-6 flex items-center justify-center gap-1">
-          <ShieldCheck className="h-3.5 w-3.5" /> Prices in rand (ZAR). Final price confirmed with you before any work begins.
+          <ShieldCheck className="h-3.5 w-3.5" /> Prices in rand (ZAR). A diagnosis fee applies. Final repair price confirmed with you before any work begins.
         </p>
 
         <details className="mt-8 max-w-3xl mx-auto text-[11px] text-muted-foreground">
@@ -377,7 +377,7 @@ export default function RepairsClient() {
                 <Mail className="h-4 w-4" /> Email request
               </a>
             </div>
-            <p className="text-[11px] text-muted-foreground mt-4 text-center">You&apos;ll approve the final price before any work starts.</p>
+            <p className="text-[11px] text-muted-foreground mt-4 text-center">A diagnosis fee applies. You&apos;ll approve the final repair price before any work starts.</p>
           </div>
         </div>
       )}
