@@ -247,7 +247,7 @@ export default function VrExperienceCapeTownPage() {
                 </div>
               </div>
               <p className="text-xs text-muted-foreground pt-4 border-t border-border/40">
-                We also travel to Somerset West, the City Bowl, Southern Suburbs, and the rest of Cape Town{SHOW_PRICES ? ` (transport is ${rand(PRICES.transportNear)} up to about 25 km and ${rand(PRICES.transportFarMin)}–${rand(PRICES.transportFarMax)} further out). Party packages start from ${FROM_PRICE}.` : ". Tell us your suburb and we'll send a free quote."}
+                We also travel to Somerset West, the City Bowl, Southern Suburbs, and the rest of Cape Town{SHOW_PRICES ? `. Transport is included in every party package, which start from ${FROM_PRICE}.` : ". Tell us your suburb and we'll send a free quote."}
               </p>
             </div>
           </div>

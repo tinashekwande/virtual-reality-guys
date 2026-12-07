@@ -575,7 +575,7 @@ export default async function Home() {
             </p>
             <p className="text-xs text-muted-foreground/80 leading-relaxed">
               {SHOW_PRICES
-                ? `Transport elsewhere: about ${rand(PRICES.transportNear)} for venues up to 25 km away, ${rand(PRICES.transportFarMin)}–${rand(PRICES.transportFarMax)} further out (e.g. Somerset West, Stellenbosch, Constantia, City Bowl, Fish Hoek). Tell us your suburb and we'll confirm.`
+                ? "Transport is included in the package price, with no separate transport fee anywhere in our service area."
                 : "Outside the free transport area? Tell us your suburb and we'll include transport in your quote."}
             </p>
           </div>

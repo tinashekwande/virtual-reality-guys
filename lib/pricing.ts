@@ -9,19 +9,18 @@
 //   until 27 Sep 2026  Starter R999 / Standard R1,499 / Premium R1,999
 //   27 Sep – 6 Nov     Starter R899 / Standard R1,299 / Premium R1,499 (no transport fee shown)
 //   6 Nov – 14 Nov     Starter R999 / Standard R1,499 / Premium R1,999 + transport fees shown
-//   from 14 Nov        prices hidden (this switch), one-week test
+//   14 Nov – 7 Dec     prices hidden (this switch)
+//   from 7 Dec         Starter R999 / Standard R1,499 / Premium R1,999, transport included
+//                      (matches the portal Pricing page)
 
-export const SHOW_PRICES = false
+export const SHOW_PRICES = true
 
 export const PRICES = {
   starter: 999,
   standard: 1499,
   premium: 1999,
   extraHour: 350,
-  extraHeadset: 150,
-  transportNear: 200, // venues up to ~25 km outside the free zone
-  transportFarMin: 350,
-  transportFarMax: 500,
+  extraHeadset: 250,
 }
 
 /** 1499 → "R1,499" */
@@ -42,7 +41,7 @@ export const PACKAGES_PRICE_TEXT = SHOW_PRICES
 export const ADDONS_TEXT = `extra hour ${rand(PRICES.extraHour)} · extra headset ${rand(PRICES.extraHeadset)}`
 
 export const TRANSPORT_TEXT = SHOW_PRICES
-  ? `Transport is free in ${FREE_TRANSPORT_AREAS}. Venues up to about 25 km away pay ${rand(PRICES.transportNear)}, and further areas (e.g. Somerset West, Constantia, Fish Hoek, Simon’s Town) pay ${rand(PRICES.transportFarMin)}–${rand(PRICES.transportFarMax)}.`
+  ? "Transport is included in every party package price, with no separate transport fee."
   : `Transport is free in ${FREE_TRANSPORT_AREAS}. For other areas, tell us your suburb and we'll include transport in your quote.`
 
 /** Offer price fields for JSON-LD; empty when prices are hidden. */

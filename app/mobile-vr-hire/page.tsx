@@ -325,7 +325,7 @@ export default function MobileVRHirePage() {
             <h2 className="text-3xl sm:text-4xl font-bold">{SHOW_PRICES ? "VR Hire Packages & Pricing" : "VR Hire Packages"}</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               {SHOW_PRICES
-                ? `Transparent pricing with no hidden fees. Every package includes setup, supervision, and cleanup. Transport is free in our home zone and from ${rand(PRICES.transportNear)} elsewhere.`
+                ? `Transparent pricing with no hidden fees. Every package includes setup, supervision, and cleanup. Transport is included in the package price.`
                 : "No hidden fees. Every package includes setup, supervision, and cleanup. Transport is free in our home zone. Tell us about your event for a free quote."}
             </p>
           </div>
@@ -582,7 +582,7 @@ export default function MobileVRHirePage() {
             <div className="space-y-4 font-semibold text-sm">
               <p className="flex items-center gap-2">
                 <MapPin className="h-5 w-5 text-primary" />
-                <span>{SHOW_PRICES ? `Free delivery in our home zone, from ${rand(PRICES.transportNear)} elsewhere` : "Free delivery in our home zone"}</span>
+                <span>{SHOW_PRICES ? "Transport included in every package" : "Free delivery in our home zone"}</span>
               </p>
               <p className="flex items-center gap-2">
                 <Clock className="h-5 w-5 text-primary" />
