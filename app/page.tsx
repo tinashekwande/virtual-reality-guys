@@ -50,7 +50,10 @@ import type { Metadata } from 'next';
 import { SHOW_PRICES, PRICES, rand, FROM_PRICE, fromSuffix, PACKAGES_PRICE_TEXT, ADDONS_TEXT, TRANSPORT_TEXT, offerPrice } from "@/lib/pricing"
 
 export const metadata: Metadata = {
-  title: `VR Cape Town${fromSuffix()} | Mobile Gaming Delivered To Your Venue`,
+  // Stable title aimed at the homepage's main searches ("virtual reality cape town",
+  // "vr gaming cape town", "vr cape town"). Keep prices out of it so price tests
+  // don't change the title.
+  title: `Virtual Reality Cape Town | Mobile VR Gaming & Parties`,
   description: `Cape Town's mobile VR entertainment specialists. We deliver headsets, spectator screens & trained supervisors to your party, school, or corporate event. ${SHOW_PRICES ? `Party packages from ${FROM_PRICE}. Corporate events quoted separately. Book now!` : 'Get a free quote today!'}`,
   alternates: {
     canonical: '/',
@@ -136,13 +139,6 @@ export default async function Home() {
     "telephone": "+27717800323",
     "email": "bookings@virtualrealityguyz.co.za",
     "priceRange": "$$",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "reviewCount": "10",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Cape Town",

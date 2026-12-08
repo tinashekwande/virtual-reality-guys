@@ -40,6 +40,10 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
     alternates: {
       canonical: `/vr-games-catalogue/${game.id}`,
     },
+    // Individual game pages rank for game-name searches worldwide (e.g. "pistol whip")
+    // that bring no bookings and drag the site's average position down. Keep them
+    // for visitors and link-following, but out of Google's index.
+    robots: { index: false, follow: true },
     openGraph: {
       title,
       description,
@@ -125,21 +129,11 @@ export default async function GameDetailPage({ params }: GamePageProps) {
     genre: game.category,
     playMode: game.playerMode || "SinglePlayer, MultiPlayer",
     gamePlatform: ["Meta Quest 2", "Meta Quest 3", "Meta Quest Pro"],
-    author: {
-      "@type": "Organization",
-      name: game.developer || "Meta VR Studios",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: game.publisher || game.developer || "Independent VR Studio",
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "140",
-      bestRating: "5",
-      worstRating: "1",
-    },
+    // Only real facts here: no made-up ratings or placeholder studio names.
+    ...(game.developer ? { author: { "@type": "Organization", name: game.developer } } : {}),
+    ...(game.publisher || game.developer
+      ? { publisher: { "@type": "Organization", name: game.publisher || game.developer } }
+      : {}),
     offers: {
       "@type": "Offer",
       availability: "https://schema.org/InStock",
