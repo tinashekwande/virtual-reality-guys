@@ -40,6 +40,10 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
     alternates: {
       canonical: `/vr-games-catalogue/${game.id}`,
     },
+    // Individual game pages rank for game-name searches worldwide (e.g. "pistol whip")
+    // that bring no bookings and drag the site's average position down. Keep them
+    // for visitors and link-following, but out of Google's index.
+    robots: { index: false, follow: true },
     openGraph: {
       title,
       description,
