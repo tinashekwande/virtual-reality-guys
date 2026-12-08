@@ -139,13 +139,6 @@ export default async function Home() {
     "telephone": "+27717800323",
     "email": "bookings@virtualrealityguyz.co.za",
     "priceRange": "$$",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "reviewCount": "10",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Cape Town",
