@@ -7,6 +7,8 @@ export function createAudio(opts = {}) {
   let master, musicBus, sfxBus, reverb
   let enabled = true
   let musicStarted = false
+  const calm = theme === 'space' // space sound effects are kept soft and low
+  const musicLevel = () => (theme === 'space' ? 0.6 : 1)
 
   function init() {
     if (ctx) return
@@ -49,66 +51,53 @@ export function createAudio(opts = {}) {
     return buf
   }
 
-  // ---- calm space music: slow evolving chords + soft "solar wind" ----
+  // ---- very calm, quiet space ambience: a soft low pad that drifts slowly, nothing bright or hissy ----
   function startMusic() {
     if (musicStarted || !ctx) return
     musicStarted = true
     if (theme === 'ocean') return startOcean()
     const chords = [
-      [130.81, 196.0, 246.94, 329.63], // Cmaj7
-      [110.0, 164.81, 246.94, 261.63], // Am(add9)
-      [87.31, 174.61, 220.0, 329.63], // Fmaj7
-      [98.0, 146.83, 246.94, 293.66], // G6
+      [65.41, 98.0, 130.81, 164.81], // C (low, open)
+      [55.0, 82.41, 130.81, 164.81], // Am
+      [43.65, 87.31, 130.81, 174.61], // F
+      [49.0, 98.0, 146.83, 196.0], // G
     ]
     const voices = chords[0].map(() => {
-      const o1 = ctx.createOscillator(), o2 = ctx.createOscillator()
-      o1.type = 'sine'
-      o2.type = 'triangle'
-      o2.detune.value = 7
+      const o = ctx.createOscillator()
+      o.type = 'sine'
       const f = ctx.createBiquadFilter()
       f.type = 'lowpass'
-      f.frequency.value = 900
+      f.frequency.value = 420
       const g = ctx.createGain()
-      g.gain.value = 0.05
-      o1.connect(f)
-      o2.connect(f)
-      f.connect(g).connect(musicBus)
-      o1.start()
-      o2.start()
-      return { o1, o2, g }
+      g.gain.value = 0.0
+      o.connect(f).connect(g).connect(musicBus)
+      o.start()
+      return { o, g }
     })
     let i = 0
     const step = () => {
       const now = ctx.currentTime
       chords[i % chords.length].forEach((freq, k) => {
         const v = voices[k]
-        v.o1.frequency.setTargetAtTime(freq, now, 1.6)
-        v.o2.frequency.setTargetAtTime(freq * 2, now, 1.6)
-        v.g.gain.setTargetAtTime(0.035 + Math.random() * 0.03, now, 2)
+        v.o.frequency.setTargetAtTime(freq, now, 4)
+        v.g.gain.setTargetAtTime(0.014 + Math.random() * 0.008, now, 5)
       })
       i++
     }
     step()
-    setInterval(step, 9000)
-    // solar wind
+    setInterval(step, 18000)
+    // a barely-there, deep "room tone" (no sweeping hiss)
     const n = ctx.createBufferSource()
     n.buffer = noiseBuffer(4)
     n.loop = true
-    const bp = ctx.createBiquadFilter()
-    bp.type = 'bandpass'
-    bp.frequency.value = 400
-    bp.Q.value = 0.7
+    const lp = ctx.createBiquadFilter()
+    lp.type = 'lowpass'
+    lp.frequency.value = 180
     const ng = ctx.createGain()
-    ng.gain.value = 0.025
-    const lfo = ctx.createOscillator()
-    lfo.frequency.value = 0.05
-    const lfoGain = ctx.createGain()
-    lfoGain.gain.value = 250
-    lfo.connect(lfoGain).connect(bp.frequency)
-    n.connect(bp).connect(ng).connect(musicBus)
+    ng.gain.value = 0.006
+    n.connect(lp).connect(ng).connect(musicBus)
     n.start()
-    lfo.start()
-    musicBus.gain.setTargetAtTime(enabled ? 1 : 0, ctx.currentTime, 3)
+    musicBus.gain.setTargetAtTime(enabled ? 0.6 : 0, ctx.currentTime, 4)
   }
 
   // ---- underwater: deep slow chords, the surge of the swell, and the odd stream of bubbles ----
@@ -182,16 +171,16 @@ export function createAudio(opts = {}) {
       f.type = 'bandpass'
       f.Q.value = 1.2
       f.frequency.setValueAtTime(180, t)
-      f.frequency.exponentialRampToValueAtTime(2400, t + 0.45)
+      f.frequency.exponentialRampToValueAtTime(calm ? 700 : 2400, t + 0.45)
       f.frequency.exponentialRampToValueAtTime(220, t + 1.2)
       const g = ctx.createGain()
       g.gain.setValueAtTime(0, t)
-      g.gain.linearRampToValueAtTime(0.35, t + 0.3)
+      g.gain.linearRampToValueAtTime(calm ? 0.1 : 0.35, t + 0.3)
       g.gain.exponentialRampToValueAtTime(0.001, t + 1.3)
       n.connect(f).connect(g).connect(sfxBus)
       n.start(t)
       n.stop(t + 1.4)
-      tone(140, { type: 'sine', dur: 1.1, vol: 0.12, attack: 0.25, slideTo: 60 })
+      tone(140, { type: 'sine', dur: 1.1, vol: calm ? 0.05 : 0.12, attack: 0.25, slideTo: 60 })
     },
     /** Soft engine swell for a flight of `seconds`. */
     cruise(seconds = 8) {
@@ -204,14 +193,15 @@ export function createAudio(opts = {}) {
       f.type = 'lowpass'
       f.Q.value = 2
       f.frequency.setValueAtTime(150, t)
-      f.frequency.linearRampToValueAtTime(900, t + seconds * 0.35)
+      f.frequency.linearRampToValueAtTime(calm ? 400 : 900, t + seconds * 0.35)
       f.frequency.linearRampToValueAtTime(300, t + seconds * 0.55)
-      f.frequency.linearRampToValueAtTime(1100, t + seconds * 0.8)
+      f.frequency.linearRampToValueAtTime(calm ? 450 : 1100, t + seconds * 0.8)
       f.frequency.linearRampToValueAtTime(120, t + seconds)
       const g = ctx.createGain()
       g.gain.setValueAtTime(0, t)
-      g.gain.linearRampToValueAtTime(0.18, t + 1)
-      g.gain.setValueAtTime(0.18, t + seconds - 1.2)
+      const cv = calm ? 0.06 : 0.18
+      g.gain.linearRampToValueAtTime(cv, t + 1.5)
+      g.gain.setValueAtTime(cv, t + seconds - 1.2)
       g.gain.linearRampToValueAtTime(0, t + seconds)
       n.connect(f).connect(g).connect(sfxBus)
       n.start(t)
@@ -223,7 +213,7 @@ export function createAudio(opts = {}) {
       o.frequency.linearRampToValueAtTime(55, t + seconds)
       const og = ctx.createGain()
       og.gain.setValueAtTime(0, t)
-      og.gain.linearRampToValueAtTime(0.1, t + 1)
+      og.gain.linearRampToValueAtTime(calm ? 0.04 : 0.1, t + 1)
       og.gain.linearRampToValueAtTime(0, t + seconds)
       o.connect(og).connect(sfxBus)
       o.start(t)
@@ -262,13 +252,14 @@ export function createAudio(opts = {}) {
       n.loop = true
       const f = ctx.createBiquadFilter()
       f.type = kind === 'wind' ? 'bandpass' : 'lowpass'
-      f.Q.value = kind === 'wind' ? 6 : 1
+      f.Q.value = kind === 'wind' ? (calm ? 2 : 6) : 1
       f.frequency.setValueAtTime(kind === 'wind' ? 700 : 140, t)
       for (let k = 1; k <= 4; k++) f.frequency.linearRampToValueAtTime((kind === 'wind' ? 500 : 110) + Math.random() * (kind === 'wind' ? 900 : 90), t + (seconds * k) / 4)
       const g = ctx.createGain()
       g.gain.setValueAtTime(0, t)
-      g.gain.linearRampToValueAtTime(kind === 'wind' ? 0.12 : 0.3, t + 1.2)
-      g.gain.setValueAtTime(kind === 'wind' ? 0.12 : 0.3, t + seconds - 1.5)
+      const nv = (kind === 'wind' ? 0.12 : 0.3) * (calm ? 0.35 : 1)
+      g.gain.linearRampToValueAtTime(nv, t + 1.5)
+      g.gain.setValueAtTime(nv, t + seconds - 1.5)
       g.gain.linearRampToValueAtTime(0, t + seconds)
       n.connect(f).connect(g).connect(sfxBus)
       n.start(t)
@@ -303,7 +294,7 @@ export function createAudio(opts = {}) {
     },
     setEnabled(on) {
       enabled = on
-      if (ctx) musicBus.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, 0.5)
+      if (ctx) musicBus.gain.setTargetAtTime(on ? musicLevel() : 0, ctx.currentTime, 0.5)
     },
     get enabled() { return enabled },
     get context() { return ctx },
